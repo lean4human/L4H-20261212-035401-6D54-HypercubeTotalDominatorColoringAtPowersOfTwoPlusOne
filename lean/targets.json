@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-035401-6D54-HypercubeTotalDominatorColoringAtPowersOfTwoPlusOne",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove Kazemi’s conjecture that for every integer $n\\ge 2$,\n$$\n\\chi_{\\mathrm{td}}\\bigl(Q_{2^n+1}\\bigr)=2^{\\,2^n-n+1}+2.\n$$",
+          "title": "Kazemi’s conjecture on the total dominator chromatic number of hypercubes",
+          "value": "The conjecture would determine the exact total dominator chromatic number for every hypercube whose dimension is one more than a power of two of exponent at least two. It asks whether the upper bound obtained from total domination is always attained in these dimensions."
+        },
+        "zh": {
+          "statement": "证明或否证卡泽米提出的猜想。对每个整数 $n\\ge 2$，都有\n$$\n\\chi_{\\mathrm{td}}\\bigl(Q_{2^n+1}\\bigr)=2^{\\,2^n-n+1}+2.\n$$",
+          "title": "卡泽米的超立方体全支配染色数猜想",
+          "value": "猜想若成立，就能确定维数为二的幂加一且幂指数至少为二的所有超立方体的全支配染色数。它断言由全支配数得到的上界在这些维数中恒能达到。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Adel P. Kazemi"
+        ],
+        "locator": "Section Six, Conjecture Six dot One, page ten. The definitions appear in Section Two on page two.",
+        "path": "README.md",
+        "prior_credit": "Adel P. Kazemi posed the conjecture and derived the bounds in Equation Two from the total domination formula cited from Azarija, Henning and Klavžar and the general coloring bound from Kazemi’s earlier work.",
+        "revision": "a737aa49ddecfc74efcee3122431034fad80bf1f",
+        "sha256": "8aa357e700c321eed597fea1a1c0a833146191d836f44057c7259ef8858c2acd"
+      },
+      "state": "preparing",
+      "target_digest": "465288513c378dffceafeea7875227fd1f0d162c7eb4c66d6615c70f42e8f349"
+    }
+  }
 }
