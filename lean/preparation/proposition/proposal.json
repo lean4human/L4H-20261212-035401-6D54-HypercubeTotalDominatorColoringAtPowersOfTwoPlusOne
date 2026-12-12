@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove or disprove Kazemi’s conjecture that for every integer $n\\ge 2$,\n$$\n\\chi_{\\mathrm{td}}\\bigl(Q_{2^n+1}\\bigr)=2^{\\,2^n-n+1}+2.\n$$",
+      "id": "parameter-and-dimension",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n →\n    let dimension : ℕ := 2 ^ n + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $d$, the hypercube $Q_d$ has vertex set $\\{0,1\\}^d$. Two vertices are adjacent exactly when they differ in one coordinate.",
+      "id": "hypercube-graph",
+      "lean_fragment": "let Vertex := Fin dimension → Bool\n    let adjacent : Vertex → Vertex → Prop := fun u v =>\n      ∃ i : Fin dimension, u i ≠ v i ∧\n        ∀ j : Fin dimension, j ≠ i → u j = v j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A coloring is proper when adjacent vertices receive different colors. A color class consists of all vertices assigned a given color that is used.",
+      "id": "proper-coloring-and-used-classes",
+      "lean_fragment": "∃ color : Vertex → Fin k,\n        Function.Surjective color ∧\n        (∀ u v : Vertex, adjacent u v → color u ≠ color v) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A total dominator coloring is a proper vertex coloring in which every vertex is adjacent to every member of some nonempty color class.",
+      "id": "total-dominator-condition",
+      "lean_fragment": "(∀ u : Vertex, ∃ c : Fin k, ∀ v : Vertex, color v = c → adjacent u v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\chi_{\\mathrm{td}}\\bigl(Q_{2^n+1}\\bigr)=2^{\\,2^n-n+1}+2.",
+      "id": "candidate-count",
+      "lean_fragment": "let candidate : ℕ := 2 ^ (2 ^ n - n + 1) + 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The total dominator chromatic number $\\chi_{\\mathrm{td}}(Q_d)$ is the least number of color classes in a total dominator coloring of $Q_d$.",
+      "id": "attainment-and-lower-bound",
+      "lean_fragment": "admitsColoring candidate ∧\n      ∀ k : ℕ, admitsColoring k → candidate ≤ k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a737aa49ddecfc74efcee3122431034fad80bf1f",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target describes the cube by binary tuples and expresses total dominator coloring through properness and the common-neighbor condition on used color classes. It captures the claimed minimum by requiring attainment and optimality.",
+      "credit": "Adel P. Kazemi posed the conjecture and derived the bounds using the total domination result cited from Azarija, Henning and Klavžar and a coloring bound from Kazemi’s earlier work.",
+      "motivation": "The paper bounds the total dominator chromatic number of the hypercube when its dimension is one more than a power of two. The conjecture asks whether the upper bound is the exact minimum in every such dimension when the exponent is at least two.",
+      "statement": "Prove or disprove Kazemi’s conjecture that for every integer $n\\ge 2$,\n$$\n\\chi_{\\mathrm{td}}\\bigl(Q_{2^n+1}\\bigr)=2^{\\,2^n-n+1}+2.\n$$",
+      "title": "Kazemi’s conjecture on the total dominator chromatic number of hypercubes"
+    },
+    "zh": {
+      "contribution": "Lean 目标用二元组表示顶点，规定相邻顶点异色，并要求每个顶点都与某个已使用颜色类的所有成员相邻。目标同时要求候选颜色类数可以达到，并且是所有可行颜色类数的下界。",
+      "credit": "阿德尔·P. 卡泽米提出该猜想并导出上下界。论文使用了所引阿扎里亚、亨宁和克拉夫扎尔的全支配数结果，以及卡泽米早期工作中的染色上界。",
+      "motivation": "论文给出了维数为二的幂加一的超立方体的全支配染色数上下界。猜想询问，当幂指数至少为二时，这些超立方体的全支配染色数是否都等于已知上界。",
+      "statement": "证明或否证卡泽米提出的猜想。对每个整数 $n\\ge 2$，都有\n$$\n\\chi_{\\mathrm{td}}\\bigl(Q_{2^n+1}\\bigr)=2^{\\,2^n-n+1}+2.\n$$",
+      "title": "卡泽米的超立方体全支配染色数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-035401-6D54-HypercubeTotalDominatorColoringAtPowersOfTwoPlusOne",
+  "review_scope": {
+    "boundary_cases": "Exponent two is included and gives dimension five and candidate ten. Nonempty vertices exclude the empty palette, and loopless adjacency excludes domination by a vertex’s own class.",
+    "correspondence": {
+      "conclusion": "There is an admissible coloring using the prescribed number of colors, and every admissible coloring uses at least that many.",
+      "correspondence": "The local declarations match the graph, properness and common-neighbor conditions in Section Two. The candidate and least-count obligation express the equality on page ten.",
+      "definitions": "The cube graph has binary tuples as vertices and edges at Hamming distance one. Used classes are nonempty fibers of a proper coloring, and each vertex must be adjacent to every member of one class.",
+      "hypotheses": "The exponent is an integer of value at least two, which the restricted natural-number binder fully represents. The resulting cubes have positive dimension and no isolated vertices.",
+      "reviewer": "site-review-qiaLm3yNNusk5V1jf7caxG-dKOhylz0DsqPKKbaSkLE",
+      "scope": "This audit covers Kazemi’s coloring conjecture. The existence of a well-totally-dominated hypercube is the separately stated question in the same section.",
+      "source_statement": "The published conjecture on page ten specifies the exact total dominator chromatic number when the cube dimension is one more than a power of two and the exponent is at least two."
+    },
+    "dependencies": "The target defines the graph and coloring locally under Mathlib. Equation Two motivates the candidate. The well-total-domination classification addresses the separate existence question.",
+    "domains": "The exponent, dimension and color counts are natural numbers. Vertices are finite binary tuples and the coloring takes values in a finite palette.",
+    "nonvacuity": "Exponent two satisfies the premise. Every cube in range admits a singleton-class coloring because each vertex has a neighbor. The target also requires attainment at the candidate.",
+    "preparer": "site-publication-a737aa49ddecfc74efcee3122431034fad80bf1f",
+    "reviewer": "site-review-qiaLm3yNNusk5V1jf7caxG-dKOhylz0DsqPKKbaSkLE",
+    "source_sha256": "8aa357e700c321eed597fea1a1c0a833146191d836f44057c7259ef8858c2acd",
+    "target_digest": "465288513c378dffceafeea7875227fd1f0d162c7eb4c66d6615c70f42e8f349"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Adel P. Kazemi"
+    ],
+    "locator": "Section Six, Conjecture Six dot One, page ten. The definitions appear in Section Two on page two.",
+    "path": "README.md",
+    "prior_credit": "Adel P. Kazemi posed the conjecture and derived the bounds in Equation Two from the total domination formula cited from Azarija, Henning and Klavžar and the general coloring bound from Kazemi’s earlier work.",
+    "revision": "a737aa49ddecfc74efcee3122431034fad80bf1f",
+    "sha256": "8aa357e700c321eed597fea1a1c0a833146191d836f44057c7259ef8858c2acd"
+  },
+  "source_digest": "8aa357e700c321eed597fea1a1c0a833146191d836f44057c7259ef8858c2acd",
+  "sources": {
+    "README.md": {
+      "sha256": "8aa357e700c321eed597fea1a1c0a833146191d836f44057c7259ef8858c2acd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    let dimension : ℕ := 2 ^ n + 1\n    let Vertex := Fin dimension → Bool\n    let adjacent : Vertex → Vertex → Prop := fun u v =>\n      ∃ i : Fin dimension, u i ≠ v i ∧\n        ∀ j : Fin dimension, j ≠ i → u j = v j\n    let admitsColoring : ℕ → Prop := fun k =>\n      ∃ color : Vertex → Fin k,\n        Function.Surjective color ∧\n        (∀ u v : Vertex, adjacent u v → color u ≠ color v) ∧\n        (∀ u : Vertex, ∃ c : Fin k, ∀ v : Vertex, color v = c → adjacent u v)\n    let candidate : ℕ := 2 ^ (2 ^ n - n + 1) + 2\n    admitsColoring candidate ∧\n      ∀ k : ℕ, admitsColoring k → candidate ≤ k\n",
+    "state": "preparing",
+    "target_digest": "465288513c378dffceafeea7875227fd1f0d162c7eb4c66d6615c70f42e8f349"
+  },
+  "target_id": "proposition"
+}
