@@ -24,6 +24,30 @@
           "value": "猜想若成立，就能确定维数为二的幂加一且幂指数至少为二的所有超立方体的全支配染色数。它断言由全支配数得到的上界在这些维数中恒能达到。"
         }
       },
+      "review": {
+        "boundary_cases": "Exponent two is included and gives dimension five and candidate ten. Nonempty vertices exclude the empty palette, and loopless adjacency excludes domination by a vertex’s own class.",
+        "correspondence": {
+          "conclusion": "There is an admissible coloring using the prescribed number of colors, and every admissible coloring uses at least that many.",
+          "correspondence": "The local declarations match the graph, properness and common-neighbor conditions in Section Two. The candidate and least-count obligation express the equality on page ten.",
+          "definitions": "The cube graph has binary tuples as vertices and edges at Hamming distance one. Used classes are nonempty fibers of a proper coloring, and each vertex must be adjacent to every member of one class.",
+          "hypotheses": "The exponent is an integer of value at least two, which the restricted natural-number binder fully represents. The resulting cubes have positive dimension and no isolated vertices.",
+          "reviewer": "site-review-qiaLm3yNNusk5V1jf7caxG-dKOhylz0DsqPKKbaSkLE",
+          "scope": "This audit covers Kazemi’s coloring conjecture. The existence of a well-totally-dominated hypercube is the separately stated question in the same section.",
+          "source_statement": "The published conjecture on page ten specifies the exact total dominator chromatic number when the cube dimension is one more than a power of two and the exponent is at least two."
+        },
+        "dependencies": "The target defines the graph and coloring locally under Mathlib. Equation Two motivates the candidate. The well-total-domination classification addresses the separate existence question.",
+        "domains": "The exponent, dimension and color counts are natural numbers. Vertices are finite binary tuples and the coloring takes values in a finite palette.",
+        "evidence": {
+          "audit_sha256": "648577f281c5855f709aaa41c85727403f5e7d1dc56e1f582a96812b4ba08b51",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e9b6a76ddec65003f1b23ebaafe56c9c36fadd715e9de355512fa20a0b0c7a74"
+        },
+        "nonvacuity": "Exponent two satisfies the premise. Every cube in range admits a singleton-class coloring because each vertex has a neighbor. The target also requires attainment at the candidate.",
+        "preparer": "site-publication-a737aa49ddecfc74efcee3122431034fad80bf1f",
+        "reviewer": "site-review-qiaLm3yNNusk5V1jf7caxG-dKOhylz0DsqPKKbaSkLE",
+        "source_sha256": "8aa357e700c321eed597fea1a1c0a833146191d836f44057c7259ef8858c2acd",
+        "target_digest": "465288513c378dffceafeea7875227fd1f0d162c7eb4c66d6615c70f42e8f349"
+      },
       "source": {
         "authors": [
           "Adel P. Kazemi"
@@ -34,7 +58,7 @@
         "revision": "a737aa49ddecfc74efcee3122431034fad80bf1f",
         "sha256": "8aa357e700c321eed597fea1a1c0a833146191d836f44057c7259ef8858c2acd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "465288513c378dffceafeea7875227fd1f0d162c7eb4c66d6615c70f42e8f349"
     }
   }
