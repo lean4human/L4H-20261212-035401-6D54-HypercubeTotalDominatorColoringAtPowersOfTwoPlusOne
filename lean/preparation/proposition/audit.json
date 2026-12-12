@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first permitted exponent is two and gives a five-dimensional cube. The paper excludes zero and one.",
+      "clause": "parameter-and-dimension",
+      "conclusion": "Every permissible exponent receives the chromatic-number claim for its corresponding hypercube.",
+      "definitions": "The dimension is one more than the nth power of two. The conjecture parameter and the general dimension in the definitions play different roles.",
+      "dependencies": "The encoding uses natural number order, powers of two and addition for the parameter and dimension.",
+      "hypotheses": "The sole numerical premise is that the exponent is at least two. Positivity of the cube dimension follows.",
+      "nonvacuity": "Exponent two witnesses the premise, and every larger natural exponent also gives a positive dimension.",
+      "quantifiers": "The conjecture ranges over every integer at least two. The restricted natural-number binder enumerates exactly that domain.",
+      "scope_and_credit": "Adel P. Kazemi posed the universal conjecture in Section Six, Conjecture Six dot One, on page ten.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A vertex has no edge to itself. Pairs differing in two coordinates fail the agreement condition.",
+      "clause": "hypercube-graph",
+      "conclusion": "The formal vertex set and edge relation agree with the graph defined in Section Two of the article.",
+      "definitions": "Functions from finite indices to Boolean values are binary tuples. Adjacency means Hamming distance one.",
+      "dependencies": "The graph encoding uses finite indices, Boolean values and equality of individual coordinates.",
+      "hypotheses": "The cube definition assumes positive dimension. Every dimension of the conjecture is at least five.",
+      "nonvacuity": "The all-false tuple is a vertex, and every vertex has a neighbor obtained by flipping a coordinate.",
+      "quantifiers": "One differing coordinate is witnessed for an adjacent pair, and every other coordinate must agree.",
+      "scope_and_credit": "Section Two, page two, describes the binary tuples and edges used in Kazemi’s conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero colors cannot color this nonempty cube, and one color cannot be proper because the cube has an edge.",
+      "clause": "proper-coloring-and-used-classes",
+      "conclusion": "The palette counts classes that occur, and every edge joins vertices from different classes.",
+      "definitions": "Each class is a full preimage of one used color. Surjectivity makes the palette size exactly the number of nonempty classes.",
+      "dependencies": "The partition into used colors is represented by equality of finite labels and surjectivity.",
+      "hypotheses": "Properness requires different colors on adjacent vertices, and the coloring is defined on the entire vertex set.",
+      "nonvacuity": "The finite vertex set can be given one distinct color per vertex, making a surjective proper coloring.",
+      "quantifiers": "For each proposed count the predicate asks for a coloring function and tests every adjacent pair.",
+      "scope_and_credit": "Proper coloring and color class are defined in Section Two, page two, of Kazemi’s paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Surjectivity excludes an empty witness. A vertex’s own color class cannot witness the condition, since it contains that vertex.",
+      "clause": "total-dominator-condition",
+      "conclusion": "Each vertex is a common neighbor of at least one used class, as required for a total dominator coloring.",
+      "definitions": "A fiber of the coloring is the entire color class, and its members are required to lie in the given vertex’s open neighborhood.",
+      "dependencies": "The condition uses the same coloring and adjacency as properness. The nonempty witness relies on surjectivity.",
+      "hypotheses": "The condition is combined with properness and surjectivity. Positive dimension ensures the absence of isolated vertices.",
+      "nonvacuity": "With singleton classes each vertex can use the class of a neighbor, so total dominator colorings exist for these cubes.",
+      "quantifiers": "Each vertex can choose its own witnessing color. Every vertex with that color must be adjacent to it.",
+      "scope_and_credit": "The total dominator coloring criterion is Definition Two dot One of the original paper on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At exponent two, the outer exponent is three and the candidate class count is ten.",
+      "clause": "candidate-count",
+      "conclusion": "The resulting candidate matches the numeric right-hand side of the conjecture with the original grouping.",
+      "definitions": "Inside the outer exponent one subtracts the parameter from the inner power of two and adds one. The final two is added outside the outer power.",
+      "dependencies": "The expression uses natural-number subtraction where it is exact, as well as addition and exponentiation.",
+      "hypotheses": "The inner power of two is at least the parameter on the given domain, so natural subtraction agrees with integer subtraction.",
+      "nonvacuity": "The expression gives a positive finite natural number for every eligible parameter, including the first.",
+      "quantifiers": "The prescribed class count depends on the same universally quantified exponent as the cube dimension.",
+      "scope_and_credit": "The candidate is the upper endpoint of Equation Two and the claimed exact value in the conjecture on page ten.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Counts below the candidate must be excluded. A coloring with the candidate count itself must exist.",
+      "clause": "attainment-and-lower-bound",
+      "conclusion": "Attainment supplies the upper inequality and optimality supplies the lower inequality. Together they give the claimed equality.",
+      "definitions": "The chromatic number is the least number of used classes among proper colorings meeting the common-neighbor requirement.",
+      "dependencies": "Both conjuncts use the same predicate and numeric candidate. The bounds from the article supply mathematical background.",
+      "hypotheses": "Both obligations use the same admissible coloring predicate, including the graph, properness and nonempty class conditions.",
+      "nonvacuity": "The explicit attainment requirement prevents a vacuous minimum when the feasible set is empty, and singleton colorings give a finite feasible count.",
+      "quantifiers": "There must exist an admissible coloring at the candidate count. The lower bound applies to every natural count admitting an admissible coloring.",
+      "scope_and_credit": "Definition Two dot One defines the minimum. The exact value is the conjecture posed by Kazemi in Section Six.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e9b6a76ddec65003f1b23ebaafe56c9c36fadd715e9de355512fa20a0b0c7a74",
+  "repository": "lean4human/L4H-20261212-035401-6D54-HypercubeTotalDominatorColoringAtPowersOfTwoPlusOne",
+  "reviewer_operation": "site-review-qiaLm3yNNusk5V1jf7caxG-dKOhylz0DsqPKKbaSkLE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original paper’s Section Six separately labels a question and a conjecture. The conjecture’s complete domain and equality are included here. Its definitions from Section Two are covered by the audits of cube adjacency, proper coloring, used classes and vertex domination. Attainment and the universal lower bound jointly preserve the minimum. Equation Two provides background and the separate existence question retains its own record.",
+  "source_digest": "8aa357e700c321eed597fea1a1c0a833146191d836f44057c7259ef8858c2acd",
+  "target_id": "proposition"
+}
